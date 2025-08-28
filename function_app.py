@@ -86,16 +86,10 @@ def on_text(event: MessageEvent):
         }
     }
 
-    # 外部 API 呼び出し
+    # 外部API呼び出し
     try:
-        resp = requests.post(
-            BOT_API_URL,
-            json=payload,
-            timeout=int(TIMEOUT_SETTING)
-        )
+        resp = requests.post(BOT_API_URL, json=payload, timeout=int(TIMEOUT_SETTING))
         resp.raise_for_status()
-
-        # JSON を期待。JSON でない場合はテキストで受ける
         reply_text = None
         try:
             data = resp.json()
@@ -104,6 +98,9 @@ def on_text(event: MessageEvent):
                 reply_text = json.dumps(data, ensure_ascii=False)
         except ValueError:
             reply_text = resp.text
+        
+        #オウム返しして動作確認する時用
+#        reply_text = user_text
 
     except requests.Timeout:
         reply_text = "（少し時間がかかっています。もう一度お試しください）"
